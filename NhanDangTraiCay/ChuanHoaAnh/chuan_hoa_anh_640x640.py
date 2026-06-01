@@ -1,8 +1,8 @@
 import os
 import cv2
 import numpy as np
-path = 'NhanDangTraiCay/Image/Xoai/'
-path_dest = 'NhanDangTraiCay/TraiCay640x640/Xoai/'
+path = 'NhanDangTraiCay/Image/Chuoi/'
+path_dest = 'NhanDangTraiCay/TraiCay640x640/Chuoi/'
 lst_dir = os.listdir(path)
 dem = 0
 for filename in lst_dir:
@@ -20,6 +20,6 @@ for filename in lst_dir:
     else:
         imgout = imgin.copy()
     imgout = cv2.resize(imgout, (640, 640))
-    fullname_dest = path_dest + 'Xoai_%03d.jpg' % dem
+    fullname_dest = path_dest + 'Chuoi_%03d.jpg' % dem
     dem+=1
     cv2.imwrite(fullname_dest, imgout)
