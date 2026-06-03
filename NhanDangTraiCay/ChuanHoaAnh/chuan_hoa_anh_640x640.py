@@ -1,14 +1,22 @@
 import os
 import cv2
 import numpy as np
-path = 'NhanDangTraiCay/Image/Chuoi/'
-path_dest = 'NhanDangTraiCay/TraiCay640x640/Chuoi/'
+
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class_name = 'CaRot'
+path = os.path.join(base_dir, 'Image', class_name)
+path_dest = os.path.join(base_dir, 'TraiCay640x640', class_name)
+os.makedirs(path_dest, exist_ok=True)
+
 lst_dir = os.listdir(path)
 dem = 0
 for filename in lst_dir:
     print(filename)
-    fullname = path + filename
+    fullname = os.path.join(path, filename)
     imgin = cv2.imread(fullname, cv2.IMREAD_COLOR)
+    if imgin is None:
+        print(f'Skip invalid image: {fullname}')
+        continue
     # M: width, N: height, C: channel: 3
     M, N, C = imgin.shape
     if M < N:
@@ -20,6 +28,6 @@ for filename in lst_dir:
     else:
         imgout = imgin.copy()
     imgout = cv2.resize(imgout, (640, 640))
-    fullname_dest = path_dest + 'Chuoi_%03d.jpg' % dem
+    fullname_dest = os.path.join(path_dest, f'{class_name}_{dem:03d}.jpg')
     dem+=1
     cv2.imwrite(fullname_dest, imgout)
